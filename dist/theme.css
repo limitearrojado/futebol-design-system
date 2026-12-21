@@ -1,0 +1,57 @@
+/* GERADO por scripts/build.mjs a partir de tokens/tokens.json. Não editar à mão. */
+@import "./tokens.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-fa-app: #060908;
+  --color-fa-bar: #090D0B;
+  --color-fa-panel: #0C110F;
+  --color-fa-card: #101614;
+  --color-fa-field: #040605;
+  --color-fa-ctl: #131A17;
+  --color-fa-raise: #18201D;
+  --color-fa-hover: #1E2824;
+  --color-fa-sel: #11261A;
+  --color-fa-badge: #2A3832;
+  --color-fa-line: #19221E;
+  --color-fa-line2: #212C28;
+  --color-fa-line3: #2E3C36;
+  --color-fa-line-accent: rgb(52 207 114 / 0.45);
+  --color-fa-text: #E8EEEA;
+  --color-fa-text2: #A9B8B0;
+  --color-fa-mute: #8A9A92;
+  --color-fa-mute2: #7E8E86;
+  --color-fa-on-accent: #04140A;
+  --color-fa-accent: #34CF72;
+  --color-fa-accent-bright: #66DE94;
+  --color-fa-accent-solid: #22B85F;
+  --color-fa-accent-soft: rgb(52 207 114 / 0.12);
+  --color-fa-danger: #F0564A;
+  --color-fa-warn: #F5B544;
+  --color-fa-info: #4FB3F6;
+  --color-fa-gold: #FBD46B;
+  --color-fa-team: #1E3A8A;
+  --shadow-glow-sm: 0 0 0 1px rgb(52 207 114 / 0.35), 0 0 12px rgb(52 207 114 / 0.22);
+  --shadow-glow-md: 0 0 0 1px rgb(52 207 114 / 0.5), 0 0 22px -2px rgb(52 207 114 / 0.38), 0 8px 24px -10px rgb(52 207 114 / 0.45);
+  --shadow-glow-lg: 0 0 0 1px rgb(52 207 114 / 0.6), 0 0 48px -6px rgb(52 207 114 / 0.5), 0 16px 48px -16px rgb(52 207 114 / 0.5);
+  --shadow-focus: 0 0 0 2px #060908, 0 0 0 4px rgb(52 207 114 / 0.7);
+  --shadow-elev-1: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-elev-2: 0 6px 16px -4px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.03);
+  --shadow-elev-3: 0 24px 48px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.04);
+  --text-shadow-glow: 0 0 18px rgb(52 207 114 / 0.55);
+  --ease-fa: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --color-brand-50: #EAFBF0;
+  --color-brand-100: #CFF6DC;
+  --color-brand-200: #A0ECBB;
+  --color-brand-300: #66DE94;
+  --color-brand-400: #34CF72;
+  --color-brand-500: #22B85F;
+  --color-brand-600: #18964C;
+  --color-brand-700: #13753D;
+  --color-brand-800: #105C32;
+  --color-brand-900: #0C4426;
+  --color-brand-925: #11261A;
+  --color-brand-950: #062615;
+}

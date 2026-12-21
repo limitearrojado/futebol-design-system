@@ -1,0 +1,36 @@
+/* GERADO por scripts/build.mjs a partir de tokens/tokens.json. Não editar à mão. */
+@theme {
+  --color-slate-50: #F4F8F5;
+  --color-slate-100: #E8EEEA;
+  --color-slate-200: #C9D4CE;
+  --color-slate-300: #A9B8B0;
+  --color-slate-400: #8A9A92;
+  --color-slate-500: #5C6E66;
+  --color-slate-600: #3A4A43;
+  --color-slate-700: #2A3832;
+  --color-slate-800: #18201D;
+  --color-slate-900: #0C110F;
+  --color-slate-950: #060908;
+  --color-emerald-50: #EAFBF0;
+  --color-emerald-100: #CFF6DC;
+  --color-emerald-200: #A0ECBB;
+  --color-emerald-300: #66DE94;
+  --color-emerald-400: #34CF72;
+  --color-emerald-500: #22B85F;
+  --color-emerald-600: #18964C;
+  --color-emerald-700: #13753D;
+  --color-emerald-800: #105C32;
+  --color-emerald-900: #0C4426;
+  --color-emerald-950: #062615;
+  --color-green-50: #EAFBF0;
+  --color-green-100: #CFF6DC;
+  --color-green-200: #A0ECBB;
+  --color-green-300: #66DE94;
+  --color-green-400: #34CF72;
+  --color-green-500: #22B85F;
+  --color-green-600: #18964C;
+  --color-green-700: #13753D;
+  --color-green-800: #105C32;
+  --color-green-900: #0C4426;
+  --color-green-950: #062615;
+}

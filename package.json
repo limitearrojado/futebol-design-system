@@ -1,0 +1,17 @@
+{
+  "name": "@limitearrojado/futebol-ds",
+  "version": "0.1.0",
+  "description": "Design system e tokens partilhados pelas apps de futebol",
+  "type": "module",
+  "files": ["dist", "tokens", "DESIGN.md"],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./theme.css": "./dist/theme.css",
+    "./compat.css": "./dist/compat.css",
+    "./components.css": "./dist/components.css",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilo das apps de futebol</title>
+<meta name="claude:search" content="Proposta de estilo gráfico comum às apps de futebol: paleta escura com realce verde e glow verde, tipografia, tokens, componentes e um ecrã de exemplo. Página de referência do design system, em tema escuro, para rever e aprovar antes de aplicar às aplicações.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/*__FDS_CSS__*/
+
+/* Página de proposta. Tema único (escuro) por decisão: é o próprio tema que se está a mostrar.
+   Composição: coluna de leitura à esquerda com numeração de secções, exemplos a toda a largura. */
+* { box-sizing: border-box; }
+html { background: var(--fds-bg-app); }
+body { margin: 0; background: var(--fds-bg-app); color: var(--fds-text-primary); font: 400 15px/1.6 var(--fds-font-sans); -webkit-font-smoothing: antialiased; }
+main { max-width: 1120px; margin: 0 auto; padding: 0 24px 96px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font: 700 clamp(2.5rem, 7vw, 4.5rem)/0.95 var(--fds-font-display); letter-spacing: 0.01em; text-transform: uppercase; }
+h2 { font: 600 1.75rem/1.1 var(--fds-font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+h3 { font: 600 0.8125rem/1.3 var(--fds-font-sans); color: var(--fds-text-secondary); }
+p { margin: 0; max-width: 65ch; color: var(--fds-text-secondary); }
+code { font: 500 0.78em var(--fds-font-mono); color: var(--fds-text-accent); background: var(--fds-accent-soft); padding: 0.1em 0.4em; border-radius: 4px; }
+pre { margin: 0; padding: 16px; overflow-x: auto; border: 1px solid var(--fds-border-subtle); border-radius: var(--fds-radius-xl); background: var(--fds-bg-field); font: 500 12.5px/1.7 var(--fds-font-mono); color: var(--fds-text-secondary); }
+pre b { color: var(--fds-text-accent); font-weight: 500; }
+
+.hero { position: relative; margin: 0 -24px; padding: 72px 24px 56px; border-bottom: 1px solid var(--fds-border-subtle); overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: var(--fds-glow-ambient); }
+.hero::after { content: ""; position: absolute; left: 50%; bottom: -180px; width: 360px; height: 360px; margin-left: -180px; border: 1px solid var(--fds-border-default); border-radius: 50%; }
+.hero > * { position: relative; z-index: 1; }
+.hero h1 em { font-style: normal; color: var(--fds-accent-default); text-shadow: var(--fds-glow-text); }
+.hero p { margin-top: 20px; font-size: 1.0625rem; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+
+section { padding-top: 64px; display: grid; gap: 24px; }
+.sec-head { display: grid; gap: 8px; }
+.sec-n { font: 500 0.75rem var(--fds-font-mono); color: var(--fds-text-accent); }
+.grid { display: grid; gap: 12px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: grid; gap: 12px; align-content: start; }
+.note { font-size: 0.8125rem; color: var(--fds-text-muted); }
+
+.sw { border: 1px solid var(--fds-border-subtle); border-radius: var(--fds-radius-xl); overflow: hidden; background: var(--fds-bg-card); }
+.sw i { display: block; height: 56px; border-bottom: 1px solid var(--fds-border-subtle); }
+.sw div { padding: 8px 10px; display: grid; gap: 2px; }
+.sw b { font: 600 0.75rem var(--fds-font-sans); }
+.sw span { font: 500 0.6875rem var(--fds-font-mono); color: var(--fds-text-muted); }
+.ramp { display: flex; border-radius: var(--fds-radius-xl); overflow: hidden; border: 1px solid var(--fds-border-subtle); }
+.ramp i { flex: 1; height: 56px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font: 500 0.625rem var(--fds-font-mono); font-style: normal; }
+
+.glowbox { display: grid; place-items: center; gap: 6px; min-height: 120px; padding: 16px; border-radius: var(--fds-radius-xl); background: var(--fds-bg-card); text-align: center; }
+.glowbox b { font: 600 0.8125rem var(--fds-font-sans); }
+.do, .dont { padding: 14px 16px; border-radius: var(--fds-radius-xl); border: 1px solid var(--fds-border-subtle); background: var(--fds-bg-card); }
+.do h3 { color: var(--fds-accent-default); } .dont h3 { color: var(--fds-status-danger); }
+.do ul, .dont ul { margin: 8px 0 0; padding-left: 18px; color: var(--fds-text-secondary); font-size: 0.875rem; }
+
+.type-row { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--fds-border-subtle); }
+.type-row > span { font: 500 0.6875rem var(--fds-font-mono); color: var(--fds-text-muted); }
+
+/* Ecrã de exemplo */
+.app { display: grid; grid-template-columns: 200px 1fr; border: 1px solid var(--fds-border-default); border-radius: var(--fds-radius-2xl); overflow: hidden; background: var(--fds-bg-app); box-shadow: var(--fds-elevation-3); }
+.app aside { padding: 16px 10px; background: var(--fds-bg-bar); border-right: 1px solid var(--fds-border-subtle); display: grid; gap: 4px; align-content: start; }
+.app .brand { display: flex; align-items: center; gap: 8px; padding: 0 8px 14px; font: 700 1.125rem var(--fds-font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.app .brand i { width: 22px; height: 22px; border-radius: 6px; background: var(--fds-accent-solid); box-shadow: var(--fds-glow-sm); }
+.app .body { min-width: 0; }
+.match { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--fds-border-subtle); background: var(--fds-glow-ambient), var(--fds-bg-panel); }
+.match .teams { display: flex; align-items: center; gap: 14px; font: 600 1.125rem var(--fds-font-display); letter-spacing: 0.04em; text-transform: uppercase; }
+.content { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; padding: 16px; }
+.pitch { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--fds-border-default); border-radius: var(--fds-radius-xl); overflow: hidden; }
+.pitch::before, .pitch::after { content: ""; position: absolute; top: 22%; bottom: 22%; width: 13%; border: 1px solid var(--fds-border-default); }
+.pitch::before { left: -1px; } .pitch::after { right: -1px; }
+.dot { position: absolute; width: 22px; height: 22px; margin: -11px; border-radius: 50%; display: grid; place-items: center; background: var(--fds-bg-raised); border: 1px solid var(--fds-border-strong); font: 600 0.625rem var(--fds-font-sans); color: var(--fds-text-secondary); }
+.dot.on { background: var(--fds-accent-solid); border-color: transparent; color: var(--fds-text-on-accent); box-shadow: var(--fds-glow-md); }
+.dot.opp { background: transparent; border-style: dashed; }
+.ev { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--fds-border-subtle); font-size: 0.8125rem; color: var(--fds-text-secondary); }
+.ev:last-child { border-bottom: 0; }
+.ev b { color: var(--fds-text-primary); font-weight: 600; }
+.kpis { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.kpis .fds-card { display: grid; gap: 8px; }
+
+.old { --fds-bg-app: #070b14; --fds-bg-bar: #0a101d; --fds-bg-panel: #0b1220; --fds-bg-card: #0e1626; --fds-bg-field: #070d19; --fds-bg-control: #0f1729; --fds-bg-raised: #131c2e; --fds-bg-hover: #18233a; --fds-bg-selected: #1e2b44; --fds-bg-badge: #2d3d5c; --fds-border-subtle: #1a2436; --fds-border-default: #1f2a3d; --fds-border-strong: #2a3850; --fds-text-primary: #e6ebf2; --fds-text-secondary: #a3b1c6; --fds-text-muted: #8c9bb2; }
+.cmp { padding: 16px; border-radius: var(--fds-radius-xl); border: 1px solid var(--fds-border-default); background: var(--fds-bg-app); display: grid; gap: 12px; }
+
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.flow .fds-card { display: grid; gap: 6px; align-content: start; }
+.flow .fds-card b { font: 600 1.25rem var(--fds-font-display); letter-spacing: 0.04em; text-transform: uppercase; }
+.flow .fds-card p { font-size: 0.8125rem; }
+
+@media (max-width: 720px) {
+  .app { grid-template-columns: 1fr; } .app aside { display: none; }
+  .content { grid-template-columns: 1fr; }
+  .type-row { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="row" style="margin-bottom:20px"><span class="fds-chip fds-chip--accent">Proposta v0.1</span><span class="fds-chip">Por aprovar</span></div>
+  <h1>Jogo à noite.<br><em>Luz no relvado.</em></h1>
+  <p>Um só estilo para as seis apps de futebol. O fundo é o estádio às escuras, o verde é o relvado debaixo dos holofotes, e o brilho só aparece onde está a jogada.</p>
+  <div class="meta"><span class="fds-chip">Análise</span><span class="fds-chip">Treinador</span><span class="fds-chip">Jogador</span><span class="fds-chip">Guarda-redes</span><span class="fds-chip">Exercícios</span><span class="fds-chip">Marketplace</span></div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="sec-n">01 · Princípios</span><h2>Quatro regras que decidem os casos duvidosos</h2></div>
+  <div class="grid g2">
+    <div class="fds-card stack"><h3>O verde é um holofote, não é tinta</h3><p>Verde e brilho marcam uma coisa de cada vez: o que está selecionado, a ação principal, o que está em direto. Se tudo brilha, nada se destaca.</p></div>
+    <div class="fds-card stack"><h3>Escuro com fundo de relva</h3><p>Os cinzentos têm um toque de verde em vez do azul-marinho atual. A profundidade faz-se com cinco níveis de superfície e linhas finas, não com sombras pesadas.</p></div>
+    <div class="fds-card stack"><h3>Números como num marcador</h3><p>Resultados, minutos e estatísticas usam uma letra condensada de marcador de estádio. O resto da interface mantém a letra que as apps já usam.</p></div>
+    <div class="fds-card stack"><h3>Densidade de ferramenta de trabalho</h3><p>São apps para usar durante o treino e o jogo. Controlos compactos, tabelas legíveis, nada de espaços vazios para enfeitar.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-n">02 · Cor</span><h2>Superfícies escuras, um só realce</h2><p>Cada cor tem um nome que diz para que serve. As apps já usam os nomes <code>fa-*</code>, por isso mudam os valores e o código fica igual.</p></div>
+  <h3>Superfícies, da mais funda à mais elevada</h3>
+  <div class="grid g4" id="sw-bg"></div>
+  <h3>Verde de realce</h3>
+  <div class="ramp" id="ramp-green"></div>
+  <div class="grid g4" id="sw-accent"></div>
+  <h3>Texto e linhas</h3>
+  <div class="grid g4" id="sw-text"></div>
+  <h3>Estados (separados do realce)</h3>
+  <div class="grid g4" id="sw-status"></div>
+  <p class="note">Contraste verificado no build: todo o texto fica acima de 4,5:1 sobre a superfície onde é usado.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-n">03 · Glow</span><h2>Três intensidades de brilho verde</h2><p>O brilho é sempre uma linha de 1px mais um halo. Cada nível tem um uso fixo.</p></div>
+  <div class="grid g4">
+    <div class="glowbox fds-glow-sm"><b>glow-sm</b><span class="note">Selecionado, campo em foco</span></div>
+    <div class="glowbox fds-glow-md"><b>glow-md</b><span class="note">Botão principal, cartão ativo</span></div>
+    <div class="glowbox fds-glow-lg"><b>glow-lg</b><span class="note">Um por ecrã: golo, em direto</span></div>
+    <div class="glowbox"><span class="fds-score fds-glow-text">2 – 1</span><span class="note">glow-text: número em destaque</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="do"><h3>Usar</h3><ul><li>No item selecionado ou ativo</li><li>Na ação principal de cada ecrã</li><li>No jogador ou evento em análise</li><li>No estado em direto e no foco do teclado</li></ul></div>
+    <div class="dont"><h3>Não usar</h3><ul><li>Em mais de um elemento grande por ecrã</li><li>Em texto corrido ou títulos de secção</li><li>Em erros e avisos, que têm cor própria</li><li>Como decoração de cartões normais</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-n">04 · Tipografia</span><h2>Marcador, interface e tempo</h2></div>
+  <div>
+    <div class="type-row"><span>display · Barlow Condensed</span><div class="fds-score">BENFICA B 3 – 2 SPORTING B · 87'</div></div>
+    <div class="type-row"><span>display · título de ecrã</span><div style="font:600 1.75rem/1.1 var(--fds-font-display);letter-spacing:.02em;text-transform:uppercase">Plano de treino da semana</div></div>
+    <div class="type-row"><span>sans · Inter 14</span><div>Texto de interface, tabelas e formulários. Lê-se bem em tamanhos pequenos e já está nas seis apps.</div></div>
+    <div class="type-row"><span>sans · rótulo 11</span><div class="fds-stat-label">Posse de bola · Remates · Recuperações</div></div>
+    <div class="type-row"><span>mono · JetBrains Mono</span><div class="fds-time" style="font-size:.875rem">00:63:41 · clip_0217 · 1.ª parte</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-n">05 · Componentes</span><h2>As peças comuns</h2><p>Todas saem dos mesmos tokens. Experimenta passar o rato e usar a tecla Tab para ver os estados.</p></div>
+  <div class="grid g2">
+    <div class="fds-card stack">
+      <h3>Botões</h3>
+      <div class="row"><button class="fds-btn fds-btn--primary">Guardar análise</button><button class="fds-btn">Exportar relatório</button><button class="fds-btn fds-btn--outline">Adicionar jogador</button></div>
+      <div class="row"><button class="fds-btn fds-btn--ghost">Cancelar</button><button class="fds-btn fds-btn--danger">Apagar sessão</button><button class="fds-btn" disabled>Indisponível</button><button class="fds-btn fds-btn--sm">Pequeno</button></div>
+    </div>
+    <div class="fds-card stack">
+      <h3>Campos</h3>
+      <div><label class="fds-label" for="f-nome">Nome do exercício</label><input class="fds-input" id="f-nome" value="Rondo 4 contra 2"></div>
+      <div><label class="fds-label" for="f-dur">Duração (minutos)</label><input class="fds-input" id="f-dur" aria-invalid="true" value="0"><div class="fds-hint fds-hint--error">A duração tem de ser pelo menos 1 minuto.</div></div>
+    </div>
+    <div class="fds-card stack">
+      <h3>Separadores, chips e estados</h3>
+      <div class="fds-tabs" role="tablist"><button class="fds-tab" role="tab" aria-selected="true">Resumo</button><button class="fds-tab" role="tab" aria-selected="false">Eventos</button><button class="fds-tab" role="tab" aria-selected="false">Vídeo</button></div>
+      <div class="row"><span class="fds-chip fds-chip--accent"><i class="fds-live"></i>Em direto</span><span class="fds-chip">Sub-15</span><span class="fds-chip fds-chip--warning">Amarelo</span><span class="fds-chip fds-chip--danger">Lesionado</span><span class="fds-chip fds-chip--info">Novo</span></div>
+      <div class="fds-meter"><i style="width:62%"></i></div>
+    </div>
+    <div class="stack">
+      <div class="fds-card"><h3>Cartão normal</h3><p class="note">Fundo de cartão e linha fina. Sem sombra.</p></div>
+      <div class="fds-card fds-card--active"><h3 style="color:var(--fds-accent-default)">Cartão ativo</h3><p class="note">Linha verde, fundo tingido e glow-sm.</p></div>
+      <div class="fds-card fds-card--raised"><h3>Cartão elevado</h3><p class="note">Para menus e janelas por cima do conteúdo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-n">06 · Em uso</span><h2>Um ecrã da app do treinador</h2><p>Dados de exemplo. Repara que só três coisas têm verde forte: o item de menu atual, o jogador em análise e a ação principal.</p></div>
+  <div class="app">
+    <aside>
+      <div class="brand"><i></i>Treinador</div>
+      <button class="fds-nav-item" aria-current="page">Jogo</button>
+      <button class="fds-nav-item">Plantel</button>
+      <button class="fds-nav-item">Treinos</button>
+      <button class="fds-nav-item">Exercícios</button>
+      <button class="fds-nav-item">Relatórios</button>
+    </aside>
+    <div class="body">
+      <div class="match">
+        <div class="stack" style="gap:6px"><div class="row" style="gap:8px"><span class="fds-chip fds-chip--accent"><i class="fds-live"></i>Em direto</span><span class="fds-time">63:41</span></div><div class="teams"><span>Traquinas</span><span class="fds-score fds-glow-text">2 – 1</span><span style="color:var(--fds-text-muted)">Estrela FC</span></div></div>
+        <div class="row"><button class="fds-btn">Substituição</button><button class="fds-btn fds-btn--primary">Marcar evento</button></div>
+      </div>
+      <div class="content">
+        <div class="pitch fds-pitch">
+          <span class="dot" style="left:8%;top:50%">1</span><span class="dot" style="left:24%;top:22%">2</span><span class="dot" style="left:22%;top:42%">4</span><span class="dot" style="left:22%;top:60%">5</span><span class="dot" style="left:24%;top:80%">3</span>
+          <span class="dot" style="left:42%;top:34%">6</span><span class="dot on" style="left:46%;top:56%">8</span><span class="dot" style="left:60%;top:20%">7</span><span class="dot" style="left:62%;top:78%">11</span><span class="dot" style="left:70%;top:44%">10</span><span class="dot" style="left:80%;top:54%">9</span>
+          <span class="dot opp" style="left:56%;top:52%"></span><span class="dot opp" style="left:74%;top:30%"></span><span class="dot opp" style="left:76%;top:66%"></span><span class="dot opp" style="left:88%;top:48%"></span>
+        </div>
+        <div class="fds-card" style="padding:6px 16px">
+          <div class="ev"><span class="fds-time">58'</span><span><b>Golo</b> · n.º 9, assistência do 8</span><span class="fds-chip fds-chip--accent">2–1</span></div>
+          <div class="ev"><span class="fds-time">51'</span><span><b>Amarelo</b> · n.º 4</span><span class="fds-chip fds-chip--warning">Falta</span></div>
+          <div class="ev"><span class="fds-time">44'</span><span><b>Golo sofrido</b> · canto</span><span class="fds-chip">1–1</span></div>
+          <div class="ev"><span class="fds-time">17'</span><span><b>Golo</b> · n.º 10, penálti</span><span class="fds-chip">1–0</span></div>
+        </div>
+        <div class="kpis">
+          <div class="fds-card"><span class="fds-stat-label">Posse de bola</span><span class="fds-stat-value">58%</span><div class="fds-meter"><i style="width:58%"></i></div></div>
+          <div class="fds-card"><span class="fds-stat-label">Remates</span><span class="fds-stat-value">11</span><span class="note">6 à baliza</span></div>
+          <div class="fds-card"><span class="fds-stat-label">Recuperações</span><span class="fds-stat-value">34</span><span class="note">19 no meio-campo ofensivo</span></div>
+          <div class="fds-card fds-card--active"><span class="fds-stat-label">N.º 8 em análise</span><span class="fds-stat-value fds-glow-text">41</span><span class="note">passes certos em 45</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-n">07 · Antes e depois</span><h2>O mesmo cartão, paleta atual e proposta</h2><p>Hoje as seis apps partilham um azul-marinho escuro e usam verde, azul e cinzento sem regra fixa. A proposta mantém a estrutura e troca os valores.</p></div>
+  <div class="grid g2">
+    <div class="cmp old"><span class="fds-chip">Atual</span><div class="fds-card stack"><span class="fds-stat-label">Sessão de terça</span><div style="font-weight:600">Pressão alta e saída a três</div><div class="row"><button class="fds-btn" style="background:#2563eb;border-color:transparent">Abrir sessão</button><button class="fds-btn">Duplicar</button></div></div></div>
+    <div class="cmp"><span class="fds-chip fds-chip--accent">Proposta</span><div class="fds-card stack"><span class="fds-stat-label">Sessão de terça</span><div style="font-weight:600">Pressão alta e saída a três</div><div class="row"><button class="fds-btn fds-btn--primary">Abrir sessão</button><button class="fds-btn">Duplicar</button></div></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-n">08 · Token system</span><h2>Muda-se num sítio, chega a todas</h2><p>A fonte da verdade é um repositório só para isto. Um ficheiro de tokens gera tudo o que as apps consomem.</p></div>
+  <div class="flow">
+    <div class="fds-card"><span class="sec-n">1</span><b>tokens.json</b><p>O único ficheiro que se edita: cores, glow, letra, espaços, raios, movimento.</p></div>
+    <div class="fds-card"><span class="sec-n">2</span><b>Build</b><p>Gera as variáveis CSS, o tema do Tailwind e os componentes, e verifica o contraste.</p></div>
+    <div class="fds-card"><span class="sec-n">3</span><b>Versão</b><p>Cada alteração sai com um número de versão, por exemplo 1.2.0.</p></div>
+    <div class="fds-card fds-card--active"><span class="sec-n">4</span><b>Seis apps</b><p>Cada app importa o pacote. Atualizar o estilo é subir a versão e publicar.</p></div>
+  </div>
+  <pre>/* src/index.css de cada app */
+@import "tailwindcss";
+<b>@import "@limitearrojado/futebol-ds/theme.css";</b>      /* tokens e tema */
+<b>@import "@limitearrojado/futebol-ds/components.css";</b> /* botões, cartões, glow */
+<b>@import "@limitearrojado/futebol-ds/compat.css";</b>     /* opcional: classes antigas seguem a paleta nova */</pre>
+  <div class="grid g3">
+    <div class="fds-card stack"><h3>Três camadas</h3><p class="note">Primitivos (<code>green-400</code>), semânticos (<code>accent</code>, <code>bg-card</code>) e componentes. As apps só usam os semânticos.</p></div>
+    <div class="fds-card stack"><h3>Classes Tailwind</h3><p class="note"><code>bg-fa-card</code> <code>text-fa-accent</code> <code>shadow-glow-md</code> <code>text-shadow-glow</code> <code>font-display</code></p></div>
+    <div class="fds-card stack"><h3>Variáveis CSS</h3><p class="note"><code>--fds-bg-card</code> <code>--fds-accent-default</code> <code>--fds-glow-md</code> para código sem Tailwind.</p></div>
+  </div>
+</section>
+
+</main>
+<script>
+const css = getComputedStyle(document.documentElement);
+const val = (v) => css.getPropertyValue(v).trim();
+const sw = (id, items) => document.getElementById(id).innerHTML = items.map(([name, v, use]) =>
+  `<div class="sw"><i style="background:var(${v})"></i><div><b>${name}</b><span>${val(v).startsWith("#") ? val(v).toUpperCase() : use}</span></div></div>`).join("");
+sw("sw-bg", [["field · fundo afundado", "--fds-bg-field"], ["app · fundo", "--fds-bg-app"], ["bar · barras", "--fds-bg-bar"], ["panel · painéis", "--fds-bg-panel"], ["card · cartões", "--fds-bg-card"], ["control · controlos", "--fds-bg-control"], ["raised · elevado", "--fds-bg-raised"], ["hover", "--fds-bg-hover"], ["selected · selecionado", "--fds-bg-selected"], ["badge · etiquetas", "--fds-bg-badge"]]);
+sw("sw-accent", [["accent · realce", "--fds-accent-default"], ["accent-bright · hover", "--fds-accent-bright"], ["accent-solid · botão", "--fds-accent-solid"], ["accent-soft · fundo", "--fds-accent-soft", "verde a 12%"]]);
+sw("sw-text", [["text · principal", "--fds-text-primary"], ["text2 · secundário", "--fds-text-secondary"], ["mute · discreto", "--fds-text-muted"], ["mute2 · mínimo", "--fds-text-faint"], ["line · linha fina", "--fds-border-subtle"], ["line2 · linha", "--fds-border-default"], ["line3 · linha forte", "--fds-border-strong"], ["line-accent", "--fds-border-accent", "verde a 45%"]]);
+sw("sw-status", [["danger · erro, vermelho", "--fds-status-danger"], ["warn · aviso, amarelo", "--fds-status-warning"], ["info · informação", "--fds-status-info"], ["gold · destaque, MVP", "--fds-status-gold"]]);
+document.getElementById("ramp-green").innerHTML = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((s) =>
+  `<i style="background:var(--fds-color-green-${s});color:${s < 600 ? "#04140A" : "#E8EEEA"}">${s}</i>`).join("");
+</script>
+</body>
+</html>
