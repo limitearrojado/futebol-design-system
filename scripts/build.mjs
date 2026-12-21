@@ -59,7 +59,8 @@ writeFileSync(join(root, "dist/theme.css"),
 // 4. compat.css: opcional. Faz as classes slate-* e emerald-* antigas seguirem a nova paleta
 //    enquanto cada app não é revista ecrã a ecrã.
 const n = (s) => flat["color.neutral." + s], g = (s) => flat["color.green." + s];
-const slate = { 50: n(50), 100: n(100), 200: n(200), 300: n(300), 400: n(350), 500: n(500), 600: n(600), 700: n(700), 800: n(800), 900: n(900), 950: n(950) };
+const slate = { 50: n(50), 100: n(100), 200: n(200), 300: n(300), 400: n(350), 500: n(500), 600: n(600), 700: n(700), 750: n(750), 800: n(800), 850: n(850), 900: n(900), 950: n(950) };
+// 750 e 850 não existem no Tailwind mas são usados nas apps; sem valor, o Tailwind ignora a classe.
 const em = { 50: g(50), 100: g(100), 200: g(200), 300: g(300), 400: g(400), 500: g(500), 600: g(600), 700: g(700), 800: g(800), 900: g(900), 950: g(950) };
 writeFileSync(join(root, "dist/compat.css"),
   head + "@theme {\n" +

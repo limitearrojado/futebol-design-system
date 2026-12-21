@@ -20,7 +20,7 @@ Fonte da verdade do estilo das apps de futebol: tokens, tema do Tailwind e compo
 ## Usar numa app (Vite + Tailwind v4)
 
 ```bash
-npm install github:limitearrojado/futebol-design-system#v0.1.0
+npm install github:limitearrojado/futebol-design-system#v0.1.1
 ```
 
 ```css
